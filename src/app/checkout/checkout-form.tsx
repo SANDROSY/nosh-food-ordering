@@ -65,23 +65,16 @@ export function CheckoutForm({
               <span className="text-sm text-muted">Pay the driver when your food arrives.</span>
             </span>
           </label>
-          <label className={radio}>
-            <input
-              type="radio"
-              name="payment"
-              value="card"
-              disabled={!cardEnabled}
-              className="mt-1"
-            />
-            <span>
-              <span className="block font-medium">Card (Stripe)</span>
-              <span className="text-sm text-muted">
-                {cardEnabled
-                  ? "Secure payment on Stripe. Test card: 4242 4242 4242 4242."
-                  : "Not available right now."}
+          {/* Online card payment only appears once a payment provider is configured. */}
+          {cardEnabled && (
+            <label className={radio}>
+              <input type="radio" name="payment" value="card" className="mt-1" />
+              <span>
+                <span className="block font-medium">Card</span>
+                <span className="text-sm text-muted">Pay securely online.</span>
               </span>
-            </span>
-          </label>
+            </label>
+          )}
         </fieldset>
       </div>
 
