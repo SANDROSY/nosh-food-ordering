@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CartLink } from "@/components/cart-ui";
+import { FooterCredit } from "@/components/developer-credit";
 import { site } from "@/config/site";
 import { getCurrentUser } from "@/lib/auth";
 import { container } from "@/lib/ui";
@@ -140,9 +141,12 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="relative border-t border-white/10">
-        <p className={`${container} py-5 text-sm text-white/50`}>
-          {site.name} · Food from local restaurants, delivered.
-        </p>
+        <div
+          className={`${container} flex flex-wrap items-center justify-between gap-2 py-5 text-sm text-white/50`}
+        >
+          <span>{site.name} · Food from local restaurants, delivered.</span>
+          <FooterCredit />
+        </div>
       </div>
     </footer>
   );

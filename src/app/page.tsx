@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { RestaurantFilter } from "@/components/restaurant-filter";
 import { Reveal } from "@/components/reveal";
+import { MeetTheDeveloper } from "@/components/developer-credit";
 import { DishCard, RestaurantCard, SectionTitle, Skeleton } from "@/components/ui";
 import { getCategories, getPopularDishes, getRestaurants } from "@/lib/catalogue";
 import { getPublicEnv } from "@/lib/env";
@@ -81,6 +82,8 @@ export default function Home() {
           </Suspense>
         </div>
       </section>
+
+      <MeetTheDeveloper />
 
       <CtaBand />
     </>
