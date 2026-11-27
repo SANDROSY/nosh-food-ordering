@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import { CartView } from "@/components/cart-ui";
-import { PageTitle } from "@/components/ui";
+import { PageBanner } from "@/components/ui";
 import { container } from "@/lib/ui";
 
 export const metadata: Metadata = { title: "Your cart" };
 
 export default function CartPage() {
   return (
-    <div className={`${container} flex flex-col gap-6 py-10`}>
-      <PageTitle title="Your cart" />
-      <CartView />
-    </div>
+    <>
+      <PageBanner
+        title="Your cart"
+        subtitle="Check your dishes, then head to checkout."
+        image="/images/banner-pasta.jpg"
+      />
+      <div className={`${container} py-12`}>
+        <CartView />
+      </div>
+    </>
   );
 }

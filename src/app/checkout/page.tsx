@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CheckoutForm } from "@/app/checkout/checkout-form";
-import { PageTitle, Skeleton } from "@/components/ui";
+import { PageBanner, Skeleton } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { paymentsEnabled } from "@/lib/server-env";
 import { container } from "@/lib/ui";
@@ -10,12 +10,18 @@ export const metadata: Metadata = { title: "Checkout" };
 
 export default function CheckoutPage() {
   return (
-    <div className={`${container} flex flex-col gap-6 py-10`}>
-      <PageTitle title="Checkout" />
-      <Suspense fallback={<Skeleton className="h-80" />}>
-        <Checkout />
-      </Suspense>
-    </div>
+    <>
+      <PageBanner
+        title="Checkout"
+        subtitle="Where should we bring your food?"
+        image="/images/banner-pasta.jpg"
+      />
+      <div className={`${container} py-12`}>
+        <Suspense fallback={<Skeleton className="h-80" />}>
+          <Checkout />
+        </Suspense>
+      </div>
+    </>
   );
 }
 

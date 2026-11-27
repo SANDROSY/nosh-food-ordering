@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProfileForm } from "@/app/account/profile-form";
 import { signOut } from "@/app/auth/actions";
-import { PageTitle, Skeleton } from "@/components/ui";
+import { PageBanner, Skeleton } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { btnSecondary, card } from "@/lib/ui";
 
@@ -10,12 +10,14 @@ export const metadata: Metadata = { title: "Account" };
 
 export default function AccountPage() {
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-10">
-      <PageTitle title="Your account" />
-      <Suspense fallback={<Skeleton className="h-96" />}>
-        <Account />
-      </Suspense>
-    </div>
+    <>
+      <PageBanner title="Your account" subtitle="Your details and saved delivery address." />
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-12">
+        <Suspense fallback={<Skeleton className="h-96" />}>
+          <Account />
+        </Suspense>
+      </div>
+    </>
   );
 }
 

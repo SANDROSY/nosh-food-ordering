@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { PageTitle, Skeleton, StatusBadge } from "@/components/ui";
+import { PageBanner, Skeleton, StatusBadge } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/orders";
@@ -12,12 +12,14 @@ export const metadata: Metadata = { title: "My orders" };
 
 export default function OrdersPage() {
   return (
-    <div className={`${container} flex flex-col gap-6 py-10`}>
-      <PageTitle title="My orders" />
-      <Suspense fallback={<Skeleton className="h-64" />}>
-        <Orders />
-      </Suspense>
-    </div>
+    <>
+      <PageBanner title="My orders" subtitle="Follow your food from the kitchen to your door." />
+      <div className={`${container} py-12`}>
+        <Suspense fallback={<Skeleton className="h-64" />}>
+          <Orders />
+        </Suspense>
+      </div>
+    </>
   );
 }
 
