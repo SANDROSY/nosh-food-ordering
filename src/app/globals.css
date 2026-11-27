@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
-/* Design tokens. */
+/* Design tokens. Purple + charcoal, carried over from the original site's look. */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #25282b;
   --muted: #5f6368;
-  --line: #e7e5e4;
-  --subtle: #f5f5f4;
+  --line: #e4e4e7;
+  --subtle: #f4f4f2;
   --ok: #16a34a;
   --bad: #dc2626;
-  --accent: #ea580c;
-  --accent-strong: #c2410c;
+  --accent: #5c4ac7;
+  --accent-strong: #4a3aa8;
   --accent-fg: #ffffff;
+  --accent-soft: #b9afff; /* purple text on dark photo backgrounds */
+  --ink: #1b1c1f; /* dark bands: header, footer, photo overlays */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0c0a09;
+    --background: #111214;
     --foreground: #ededed;
-    --muted: #a8a29e;
-    --line: #292524;
-    --subtle: #1c1917;
+    --muted: #a1a1aa;
+    --line: #2a2b30;
+    --subtle: #1a1b1f;
     --ok: #22c55e;
     --bad: #f87171;
-    --accent: #fb923c;
-    --accent-strong: #fdba74;
-    --accent-fg: #1c1917;
+    --accent: #7c6cf0;
+    --accent-strong: #9a8df5;
+    --accent-fg: #ffffff;
+    --accent-soft: #c4bbff;
+    --ink: #0b0b0d;
   }
 }
 
@@ -40,11 +44,83 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-fg: var(--accent-fg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-source-sans);
+  --font-script: var(--font-glory);
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94) translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ken-burns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.1);
+    }
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Scroll reveal: elements fade and slide up when they enter the screen (see components/reveal.tsx). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal][data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }
