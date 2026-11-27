@@ -1,5 +1,5 @@
 import "server-only";
-import { RESTAURANT_SUMMARY, type RestaurantSummary } from "@/components/ui";
+import { RESTAURANT_SUMMARY, type DishSummary, type RestaurantSummary } from "@/components/ui";
 import { getPublicEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -24,6 +24,24 @@ export async function getRestaurants(categoryId?: number): Promise<RestaurantSum
     .order("name");
   if (categoryId) query = query.eq("category_id", categoryId);
   const { data, error } = await query.overrideTypes<RestaurantSummary[], { merge: false }>();
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+/** A few available dishes from open restaurants, for the home page. */
+export async function getPopularDishes(limit = 6): Promise<DishSummary[]> {
+  if (!getPublicEnv()) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("dishes")
+    .select(
+      "id, title, description, price_cents, image_path, restaurant_id, restaurants!inner(name, is_active)",
+    )
+    .eq("is_available", true)
+    .eq("restaurants.is_active", true)
+    .order("price_cents", { ascending: false })
+    .limit(limit)
+    .overrideTypes<DishSummary[], { merge: false }>();
   if (error) throw new Error(error.message);
   return data;
 }
