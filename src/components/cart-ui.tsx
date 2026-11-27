@@ -11,7 +11,7 @@ export function CartLink() {
   return (
     <Link
       href="/cart"
-      className="relative inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium hover:bg-subtle"
+      className="relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[15px] font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white"
       aria-label={`Cart, ${count} items`}
     >
       <svg
@@ -28,7 +28,10 @@ export function CartLink() {
       </svg>
       <span className="hidden sm:inline">Cart</span>
       {count > 0 && (
-        <span className="min-w-5 rounded-full bg-accent px-1.5 text-center text-xs leading-5 text-accent-fg">
+        <span
+          key={count}
+          className="min-w-5 animate-pop-in rounded-full bg-accent px-1.5 text-center text-xs leading-5 text-accent-fg"
+        >
           {count}
         </span>
       )}
