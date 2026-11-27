@@ -1,0 +1,7 @@
+# Image credits
+
+| File                                                                                             | Source                                                                                             | Licence                                                                                             |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `restaurant-images/north-street-tavern.jpg`, `restaurant-images/eataly.jpg`, all `dish-images/*` | Original project images (`admin/Res_img`)                                                          | Owner confirmed rights to use                                                                       |
+| `restaurant-images/nan-xiang-xiao-long-bao.jpg`                                                  | "Four soup dumplings in a bamboo steamer" by Sunira Moses, https://unsplash.com/photos/j9fy7p_hcpM | [Unsplash License](https://unsplash.com/license) (free for commercial use, attribution appreciated) |
+| `restaurant-images/highlands-bar-and-grill.jpg`                                                  | "A restaurant with a bar and chairs" by Susie Burleson, https://unsplash.com/photos/DX3ODk4kKtE    | [Unsplash License](https://unsplash.com/license)                                                    |
